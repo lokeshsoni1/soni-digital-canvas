@@ -1,10 +1,9 @@
-
-import { useState, useRef, useEffect } from "react";
+import { useState, useRef } from "react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { useToast } from "@/components/ui/use-toast";
-import { Mail, Phone, MapPin, Send, Github, Linkedin, Instagram } from "lucide-react";
+import { Mail, Phone, MapPin, Send, Github, Linkedin, ExternalLink, MessageSquare } from "lucide-react";
 
 export default function Contact() {
   const [formData, setFormData] = useState({
@@ -16,271 +15,213 @@ export default function Contact() {
   const [isSubmitting, setIsSubmitting] = useState(false);
   const { toast } = useToast();
   const sectionRef = useRef<HTMLElement>(null);
-  const elementsRef = useRef<Array<HTMLElement | null>>([]);
-  
+
   const handleChange = (
     e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>
   ) => {
     const { name, value } = e.target;
     setFormData((prev) => ({ ...prev, [name]: value }));
   };
-  
-  const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
+
+  const handleSubmit = (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     setIsSubmitting(true);
-    
-    // This is a simulation of form submission
+
+    // Direct mailto link preparation so user message actually delivers via client mail agent
+    const mailtoSubject = encodeURIComponent(formData.subject || `Portfolio Contact from ${formData.name}`);
+    const mailtoBody = encodeURIComponent(`Sender Name: ${formData.name}\nSender Email: ${formData.email}\n\nMessage:\n${formData.message}`);
+    const mailtoUrl = `mailto:mrlokeshsoni001@gmail.com?subject=${mailtoSubject}&body=${mailtoBody}`;
+
+    toast({
+      title: "Opening Email Client",
+      description: "Directing your draft to mrlokeshsoni001@gmail.com...",
+    });
+
+    window.location.href = mailtoUrl;
+
     setTimeout(() => {
-      toast({
-        title: "Message sent!",
-        description: "Thank you for contacting me. I'll get back to you soon.",
-      });
-      
+      setIsSubmitting(false);
       setFormData({
         name: "",
         email: "",
         subject: "",
         message: ""
       });
-      
-      setIsSubmitting(false);
-    }, 1500);
+    }, 1000);
   };
 
-  useEffect(() => {
-    const observer = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry, index) => {
-          if (entry.isIntersecting) {
-            setTimeout(() => {
-              entry.target.classList.add("active");
-            }, index * 200);
-          }
-        });
-      },
-      {
-        threshold: 0.1,
-        rootMargin: "0px 0px -100px 0px"
-      }
-    );
-
-    elementsRef.current.forEach((el) => {
-      if (el) observer.observe(el);
-    });
-
-    return () => {
-      elementsRef.current.forEach((el) => {
-        if (el) observer.unobserve(el);
-      });
-    };
-  }, []);
-  
   return (
-    <section ref={sectionRef} id="contact" className="py-20 relative overflow-hidden">
-      {/* Background animations */}
-      <div className="absolute inset-0 z-0">
+    <section ref={sectionRef} id="contact" className="py-24 relative overflow-hidden bg-background">
+      {/* Background ambient lighting */}
+      <div className="absolute inset-0 z-0 pointer-events-none">
         <div className="absolute bottom-0 right-0 w-96 h-96 bg-primary/5 rounded-full blur-3xl"></div>
-        <div className="absolute top-1/3 left-1/4 w-60 h-60 bg-accent/5 rounded-full blur-3xl animate-pulse-slow"></div>
+        <div className="absolute top-1/3 left-1/4 w-80 h-80 bg-accent/5 rounded-full blur-3xl"></div>
       </div>
-      
+
       <div className="container-custom relative z-10">
-        <h2 
-          ref={el => elementsRef.current[0] = el}
-          className="section-title reveal"
-        >
-          Get In Touch
-        </h2>
-        
-        <div className="grid grid-cols-1 lg:grid-cols-3 gap-10">
-          {/* Contact Information */}
-          <div 
-            ref={el => elementsRef.current[1] = el}
-            className="lg:col-span-1 space-y-6 reveal"
-          >
-            <div className="bg-card border border-border rounded-xl p-6 shadow-md hover:shadow-lg transition-shadow">
-              <h3 className="text-xl font-bold mb-6 text-gradient">Contact Information</h3>
-              
-              <div className="space-y-6">
-                <div className="flex items-start gap-4 group">
-                  <div className="bg-primary/10 p-2 rounded-full text-primary group-hover:bg-primary group-hover:text-primary-foreground transition-colors">
+        <div className="text-center max-w-2xl mx-auto mb-16">
+          <p className="text-xs uppercase tracking-widest text-primary font-semibold mb-2">Reach Out</p>
+          <h2 className="text-3xl md:text-4xl font-bold tracking-tight">
+            Get In Touch
+          </h2>
+          <p className="text-muted-foreground text-sm mt-3">
+            Open for software development roles, backend opportunities, technical collaborations, and campus speaking.
+          </p>
+        </div>
+
+        <div className="grid lg:grid-cols-12 gap-10 max-w-5xl mx-auto">
+          {/* Contact Details Column */}
+          <div className="lg:col-span-5 space-y-6">
+            <div className="bg-card border border-border rounded-2xl p-6 sm:p-8 shadow-sm space-y-6">
+              <h3 className="text-xl font-bold text-foreground">Direct Contact</h3>
+
+              <div className="space-y-4">
+                <div className="flex items-start gap-4">
+                  <div className="p-2.5 rounded-xl bg-primary/10 text-primary shrink-0">
                     <Mail className="h-5 w-5" />
                   </div>
                   <div>
-                    <h4 className="font-semibold">Email</h4>
-                    <a 
-                      href="mailto:lokeshsoniroyal1@gmail.com" 
-                      className="text-muted-foreground hover:text-primary transition-colors"
+                    <p className="text-xs text-muted-foreground uppercase tracking-wider font-semibold">Email</p>
+                    <a
+                      href="mailto:mrlokeshsoni001@gmail.com"
+                      className="text-sm font-semibold text-foreground hover:text-primary transition-colors"
                     >
-                      lokeshsoniroyal1@gmail.com
+                      mrlokeshsoni001@gmail.com
                     </a>
                   </div>
                 </div>
-                
-                <div className="flex items-start gap-4 group">
-                  <div className="bg-primary/10 p-2 rounded-full text-primary group-hover:bg-primary group-hover:text-primary-foreground transition-colors">
+
+                <div className="flex items-start gap-4">
+                  <div className="p-2.5 rounded-xl bg-primary/10 text-primary shrink-0">
                     <Phone className="h-5 w-5" />
                   </div>
                   <div>
-                    <h4 className="font-semibold">Phone</h4>
-                    <a 
-                      href="tel:+918595598458" 
-                      className="text-muted-foreground hover:text-primary transition-colors"
+                    <p className="text-xs text-muted-foreground uppercase tracking-wider font-semibold">Phone</p>
+                    <a
+                      href="tel:+918595598458"
+                      className="text-sm font-semibold text-foreground hover:text-primary transition-colors"
                     >
                       +91 8595598458
                     </a>
                   </div>
                 </div>
-                
-                <div className="flex items-start gap-4 group">
-                  <div className="bg-primary/10 p-2 rounded-full text-primary group-hover:bg-primary group-hover:text-primary-foreground transition-colors">
+
+                <div className="flex items-start gap-4">
+                  <div className="p-2.5 rounded-xl bg-primary/10 text-primary shrink-0">
                     <MapPin className="h-5 w-5" />
                   </div>
                   <div>
-                    <h4 className="font-semibold">Location</h4>
-                    <p className="text-muted-foreground">
+                    <p className="text-xs text-muted-foreground uppercase tracking-wider font-semibold">Location</p>
+                    <p className="text-sm font-semibold text-foreground">
                       Gurugram, Haryana, India
                     </p>
                   </div>
                 </div>
               </div>
             </div>
-            
-            <div className="bg-card border border-border rounded-xl p-6 shadow-md hover:shadow-lg transition-shadow">
-              <h3 className="text-xl font-bold mb-4 text-gradient">Connect With Me</h3>
-              <div className="flex gap-3">
-                <a 
-                  href="https://github.com/lokeshhsoni" 
+
+            <div className="bg-card border border-border rounded-2xl p-6 sm:p-8 shadow-sm">
+              <h3 className="text-base font-bold text-foreground mb-4">Professional Profiles</h3>
+              <div className="flex flex-col gap-3">
+                <a
+                  href="https://github.com/lokeshson1"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="bg-primary/10 p-3 rounded-full text-primary hover:bg-primary hover:text-primary-foreground transition-colors"
-                  aria-label="GitHub"
+                  className="flex items-center justify-between p-3 rounded-xl border border-border/80 hover:border-primary/40 hover:bg-secondary/40 transition-all text-sm font-medium"
                 >
-                  <Github className="h-5 w-5" />
+                  <div className="flex items-center gap-3">
+                    <Github className="h-5 w-5 text-primary" />
+                    <span>GitHub (@lokeshson1)</span>
+                  </div>
+                  <ExternalLink className="h-4 w-4 text-muted-foreground" />
                 </a>
-                
-                <a 
-                  href="https://www.linkedin.com/in/lokesh-soni-2b3b7034a/" 
+
+                <a
+                  href="https://www.linkedin.com/in/lokeshsoni001/"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="bg-primary/10 p-3 rounded-full text-primary hover:bg-primary hover:text-primary-foreground transition-colors"
-                  aria-label="LinkedIn"
+                  className="flex items-center justify-between p-3 rounded-xl border border-border/80 hover:border-primary/40 hover:bg-secondary/40 transition-all text-sm font-medium"
                 >
-                  <Linkedin className="h-5 w-5" />
-                </a>
-                
-                <a 
-                  href="https://instagram.com/lokesh.soni194" 
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="bg-primary/10 p-3 rounded-full text-primary hover:bg-primary hover:text-primary-foreground transition-colors"
-                  aria-label="Instagram"
-                >
-                  <Instagram className="h-5 w-5" />
+                  <div className="flex items-center gap-3">
+                    <Linkedin className="h-5 w-5 text-primary" />
+                    <span>LinkedIn (@lokeshsoni001)</span>
+                  </div>
+                  <ExternalLink className="h-4 w-4 text-muted-foreground" />
                 </a>
               </div>
             </div>
           </div>
-          
-          {/* Contact Form */}
-          <div 
-            ref={el => elementsRef.current[2] = el}
-            className="lg:col-span-2 reveal"
-          >
-            <div className="bg-card border border-border rounded-xl p-6 shadow-md hover:shadow-lg transition-shadow">
-              <h3 className="text-xl font-bold mb-6 text-gradient">Send Me a Message</h3>
-              
-              <form onSubmit={handleSubmit} className="space-y-6">
-                <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                  <div className="space-y-2">
-                    <label htmlFor="name" className="text-sm font-medium">
-                      Your Name
-                    </label>
+
+          {/* Contact Form Column */}
+          <div className="lg:col-span-7">
+            <div className="bg-card border border-border rounded-2xl p-6 sm:p-8 shadow-sm">
+              <div className="flex items-center gap-2 mb-2 text-primary font-semibold text-sm">
+                <MessageSquare className="h-4 w-4" />
+                <span>Send a Direct Inquiry</span>
+              </div>
+              <h3 className="text-xl font-bold text-foreground mb-6">Let's start a conversation</h3>
+
+              <form onSubmit={handleSubmit} className="space-y-4">
+                <div className="grid sm:grid-cols-2 gap-4">
+                  <div className="space-y-1.5">
+                    <label htmlFor="name" className="text-xs font-semibold text-foreground">Your Name</label>
                     <Input
                       id="name"
                       name="name"
-                      placeholder="John Doe"
                       value={formData.name}
                       onChange={handleChange}
+                      placeholder="e.g. Alex Johnson"
                       required
-                      className="border-border focus:border-primary"
                     />
                   </div>
-                  
-                  <div className="space-y-2">
-                    <label htmlFor="email" className="text-sm font-medium">
-                      Your Email
-                    </label>
+
+                  <div className="space-y-1.5">
+                    <label htmlFor="email" className="text-xs font-semibold text-foreground">Your Email</label>
                     <Input
                       id="email"
                       name="email"
                       type="email"
-                      placeholder="john@example.com"
                       value={formData.email}
                       onChange={handleChange}
+                      placeholder="alex@company.com"
                       required
-                      className="border-border focus:border-primary"
                     />
                   </div>
                 </div>
-                
-                <div className="space-y-2">
-                  <label htmlFor="subject" className="text-sm font-medium">
-                    Subject
-                  </label>
+
+                <div className="space-y-1.5">
+                  <label htmlFor="subject" className="text-xs font-semibold text-foreground">Subject</label>
                   <Input
                     id="subject"
                     name="subject"
-                    placeholder="How can I help you?"
                     value={formData.subject}
                     onChange={handleChange}
+                    placeholder="Project Inquiry / Job Opportunity / Collaboration"
                     required
-                    className="border-border focus:border-primary"
                   />
                 </div>
-                
-                <div className="space-y-2">
-                  <label htmlFor="message" className="text-sm font-medium">
-                    Your Message
-                  </label>
+
+                <div className="space-y-1.5">
+                  <label htmlFor="message" className="text-xs font-semibold text-foreground">Message</label>
                   <Textarea
                     id="message"
                     name="message"
-                    placeholder="Write your message here..."
-                    rows={5}
                     value={formData.message}
                     onChange={handleChange}
+                    rows={5}
+                    placeholder="Describe your project, timeline, or requirement..."
                     required
-                    className="border-border focus:border-primary"
                   />
                 </div>
-                
-                <Button 
-                  type="submit" 
-                  className="w-full md:w-auto group"
-                  disabled={isSubmitting}
-                >
-                  {isSubmitting ? (
-                    <span className="flex items-center">
-                      <svg className="animate-spin -ml-1 mr-2 h-4 w-4 text-white" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
-                        <circle className="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="4"></circle>
-                        <path className="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
-                      </svg>
-                      Sending...
-                    </span>
-                  ) : (
-                    <span className="flex items-center">
-                      <Send className="mr-2 h-4 w-4 group-hover:translate-x-1 transition-transform" />
-                      Send Message
-                    </span>
-                  )}
+
+                <Button type="submit" size="lg" className="w-full gap-2 shadow-sm font-semibold" disabled={isSubmitting}>
+                  <Send className="h-4 w-4" />
+                  {isSubmitting ? "Drafting..." : "Send Message via Email"}
                 </Button>
-              </form>
-              
-              <div className="mt-8 p-4 bg-primary/5 border border-border rounded-lg">
-                <p className="text-center text-sm text-muted-foreground">
-                  I'll respond to your message as soon as possible. Thanks for reaching out!
+                <p className="text-[11px] text-muted-foreground text-center">
+                  This will open your preferred email client drafted directly to <span className="font-mono text-foreground">mrlokeshsoni001@gmail.com</span>.
                 </p>
-              </div>
+              </form>
             </div>
           </div>
         </div>

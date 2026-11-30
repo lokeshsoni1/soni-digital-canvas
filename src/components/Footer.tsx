@@ -1,111 +1,100 @@
-
-import { Linkedin, Instagram, Mail, MapPin, Phone, Github } from "lucide-react";
+import { Linkedin, Github, Mail, MapPin, Phone, ArrowUp } from "lucide-react";
 
 export default function Footer() {
   const currentYear = new Date().getFullYear();
-  
+
+  const scrollToTop = () => {
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  };
+
   return (
-    <footer className="bg-secondary/30 py-12 relative overflow-hidden">
-      {/* Background elements */}
-      <div className="absolute inset-0 z-0">
-        <div className="absolute top-0 left-0 w-60 h-60 bg-primary/5 rounded-full blur-3xl"></div>
-        <div className="absolute bottom-0 right-0 w-60 h-60 bg-accent/5 rounded-full blur-3xl"></div>
-      </div>
-      
-      <div className="container mx-auto px-4 md:px-8 relative z-10">
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-          <div>
-            <h3 className="text-xl font-bold mb-4">Lokesh Soni</h3>
-            <p className="text-muted-foreground mb-4">
-              A passionate Computer Science student focused on creating accessible and user-friendly digital experiences.
+    <footer className="bg-card border-t border-border py-14 relative overflow-hidden">
+      <div className="container-custom relative z-10">
+        <div className="grid grid-cols-1 md:grid-cols-4 gap-10 pb-10 border-b border-border">
+          {/* Brand & Summary */}
+          <div className="md:col-span-2 space-y-4">
+            <h3 className="text-xl font-bold tracking-tight">
+              <span className="theme-gradient-text">Lokesh Soni</span>
+            </h3>
+            <p className="text-sm text-muted-foreground leading-relaxed max-w-md">
+              Computer Science undergraduate and aspiring Java Backend Developer focused on scalable Spring Boot architectures, RESTful services, and robust full-stack software.
             </p>
-            <div className="flex space-x-3">
-              <a 
-                href="https://www.linkedin.com/in/lokesh-soni-2b3b7034a/" 
+            <div className="flex items-center gap-3 pt-1">
+              <a
+                href="https://github.com/lokeshson1"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="social-link"
-                aria-label="LinkedIn"
+                className="p-2.5 rounded-xl border border-border/70 text-muted-foreground hover:text-primary hover:border-primary/40 hover:bg-secondary/40 transition-colors"
+                aria-label="GitHub Profile"
               >
-                <Linkedin className="h-5 w-5" />
+                <Github className="h-4 w-4" />
               </a>
-              <a 
-                href="https://instagram.com/lokesh.soni194" 
+              <a
+                href="https://www.linkedin.com/in/lokeshsoni001/"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="social-link"
-                aria-label="Instagram"
+                className="p-2.5 rounded-xl border border-border/70 text-muted-foreground hover:text-primary hover:border-primary/40 hover:bg-secondary/40 transition-colors"
+                aria-label="LinkedIn Profile"
               >
-                <Instagram className="h-5 w-5" />
+                <Linkedin className="h-4 w-4" />
               </a>
-              <a 
-                href="https://github.com/lokeshhsoni" 
-                target="_blank"
-                rel="noopener noreferrer"
-                className="social-link"
-                aria-label="GitHub"
+              <a
+                href="mailto:mrlokeshsoni001@gmail.com"
+                className="p-2.5 rounded-xl border border-border/70 text-muted-foreground hover:text-primary hover:border-primary/40 hover:bg-secondary/40 transition-colors"
+                aria-label="Email Lokesh"
               >
-                <Github className="h-5 w-5" />
+                <Mail className="h-4 w-4" />
               </a>
             </div>
           </div>
-          
-          <div>
-            <h3 className="text-xl font-bold mb-4">Quick Links</h3>
-            <ul className="space-y-2">
-              <li>
-                <a href="#home" className="text-muted-foreground hover:text-primary transition-colors">Home</a>
-              </li>
-              <li>
-                <a href="#about" className="text-muted-foreground hover:text-primary transition-colors">About</a>
-              </li>
-              <li>
-                <a href="#skills" className="text-muted-foreground hover:text-primary transition-colors">Skills</a>
-              </li>
-              <li>
-                <a href="#projects" className="text-muted-foreground hover:text-primary transition-colors">Projects</a>
-              </li>
-              <li>
-                <a href="#resume" className="text-muted-foreground hover:text-primary transition-colors">Resume</a>
-              </li>
-              <li>
-                <a href="#contact" className="text-muted-foreground hover:text-primary transition-colors">Contact</a>
-              </li>
+
+          {/* Quick Links */}
+          <div className="space-y-3">
+            <h4 className="text-xs uppercase tracking-wider font-semibold text-foreground">Navigation</h4>
+            <ul className="space-y-2 text-sm">
+              <li><a href="#about" className="text-muted-foreground hover:text-primary transition-colors">About</a></li>
+              <li><a href="#skills" className="text-muted-foreground hover:text-primary transition-colors">Skills</a></li>
+              <li><a href="#projects" className="text-muted-foreground hover:text-primary transition-colors">Projects</a></li>
+              <li><a href="#experience" className="text-muted-foreground hover:text-primary transition-colors">Experience</a></li>
+              <li><a href="#leadership" className="text-muted-foreground hover:text-primary transition-colors">Leadership</a></li>
+              <li><a href="#certifications" className="text-muted-foreground hover:text-primary transition-colors">Certifications</a></li>
             </ul>
           </div>
-          
-          <div>
-            <h3 className="text-xl font-bold mb-4">Contact Info</h3>
-            <ul className="space-y-3">
+
+          {/* Contact Details */}
+          <div className="space-y-3">
+            <h4 className="text-xs uppercase tracking-wider font-semibold text-foreground">Contact</h4>
+            <ul className="space-y-2 text-xs text-muted-foreground">
               <li className="flex items-center gap-2">
-                <Mail className="h-5 w-5 text-primary" />
-                <a href="mailto:lokeshsoniroyal1@gmail.com" className="text-muted-foreground hover:text-primary transition-colors">
-                  lokeshsoniroyal1@gmail.com
+                <Mail className="h-3.5 w-3.5 text-primary shrink-0" />
+                <a href="mailto:mrlokeshsoni001@gmail.com" className="hover:text-primary transition-colors">
+                  mrlokeshsoni001@gmail.com
                 </a>
               </li>
               <li className="flex items-center gap-2">
-                <Phone className="h-5 w-5 text-primary" />
-                <a href="tel:+918595598458" className="text-muted-foreground hover:text-primary transition-colors">
+                <Phone className="h-3.5 w-3.5 text-primary shrink-0" />
+                <a href="tel:+918595598458" className="hover:text-primary transition-colors">
                   +91 8595598458
                 </a>
               </li>
               <li className="flex items-center gap-2">
-                <MapPin className="h-5 w-5 text-primary" />
-                <span className="text-muted-foreground">Gurugram, Haryana, India</span>
+                <MapPin className="h-3.5 w-3.5 text-primary shrink-0" />
+                <span>Gurugram, Haryana, India</span>
               </li>
             </ul>
           </div>
         </div>
-        
-        <hr className="border-border my-8" />
-        
-        <div className="flex flex-col md:flex-row justify-between items-center gap-4">
-          <p className="text-muted-foreground text-sm">
-            &copy; {currentYear} Lokesh Soni. All rights reserved.
-          </p>
-          <p className="text-muted-foreground text-sm">
-            Made with ❤️ by Lokesh Soni
-          </p>
+
+        {/* Bottom Bar */}
+        <div className="pt-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-muted-foreground">
+          <p>Â© {currentYear} Lokesh Soni. All rights reserved.</p>
+          <button
+            onClick={scrollToTop}
+            className="flex items-center gap-1.5 hover:text-primary transition-colors"
+          >
+            <span>Back to top</span>
+            <ArrowUp className="h-3.5 w-3.5" />
+          </button>
         </div>
       </div>
     </footer>

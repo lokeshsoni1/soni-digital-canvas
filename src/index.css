@@ -3,8 +3,6 @@
 @tailwind components;
 @tailwind utilities;
 
-@import url('./components/bindra/bindra-styles.css');
-
 @layer base {
   :root {
     --background: 0 0% 100%;

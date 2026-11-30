@@ -1,74 +1,65 @@
-# Trigger rebuild
-# Welcome to your Lovable project
+# Lokesh Soni â€” Digital Portfolio
 
-## Project info
+Personal developer portfolio of **Lokesh Soni**, Computer Science Engineering Undergraduate at Dronacharya College of Engineering, specializing in **Java Backend Development**, **Spring Boot**, **REST APIs**, and **Full-Stack Engineering**.
 
-**URL**: https://lovable.dev/projects/51628685-0838-453c-8a75-9b7123bc6034
+ðŸŒ **Live Deployed Portfolio:** [https://lokeshportfolio-swart.vercel.app](https://lokeshportfolio-swart.vercel.app)
 
-## How can I edit this code?
+---
 
-There are several ways of editing your application.
+## ðŸš€ Key Highlights
 
-**Use Lovable**
+- **Backend & Core Focus:** Java, Spring Boot, RESTful APIs, Spring Data JPA, JWT, BCrypt, MySQL, H2 Database.
+- **Frontend & Web:** React, TypeScript, Tailwind CSS, HTML5, CSS3.
+- **Ambassadorship & Leadership:**
+  - Google Gemini Student Ambassador 2026 (AIR 400 selection)
+  - Founder & Sole Administrator of Gemini Innovators (260+ members)
+  - State Lead & Campus Lead at Open Source Connect India (OSCI'26)
+  - Student Ambassador at National Students' Space Challenge (NSSC'26), IIT Kharagpur
+- **Certifications:** Programming in Java (Gold) â€” NPTEL, TechDeka Full Stack Developer Internship Certificate.
+- **Active Contributions:** 400+ GitHub contributions over the last 12 months.
 
-Simply visit the [Lovable Project](https://lovable.dev/projects/51628685-0838-453c-8a75-9b7123bc6034) and start prompting.
+---
 
-Changes made via Lovable will be committed automatically to this repo.
+## ðŸ› ï¸ Featured Projects
 
-**Use your preferred IDE**
+1. **[Lynkr](https://lynkr-a.vercel.app/)** â€” URL Shortening & Link Analytics Platform built with Java Spring Boot, Spring Data JPA, JWT, H2, and React/TypeScript.
+2. **[Sudoku Solver](https://sudoku-frontend-sigma.vercel.app/)** â€” Interactive Backtracking constraint solver with a Spring Boot REST API deployed on Railway and React frontend deployed on Vercel.
+3. **[Lokesh Yantram](https://lokesh-hand-tracker.vercel.app/)** â€” AI hand gesture recognition application using TensorFlow.js and MediaPipe.
 
-If you want to work locally using your own IDE, you can clone this repo and push changes. Pushed changes will also be reflected in Lovable.
+---
 
-The only requirement is having Node.js & npm installed - [install with nvm](https://github.com/nvm-sh/nvm#installing-and-updating)
+## ðŸ’» Tech Stack
 
-Follow these steps:
+- **Framework:** React 18 with Vite & TypeScript
+- **Styling:** Tailwind CSS, shadcn/ui, Radix UI
+- **Icons:** Lucide React
+- **Build System:** Vite & npm
+- **Deployment:** Vercel
 
-```sh
-# Step 1: Clone the repository using the project's Git URL.
-git clone <YOUR_GIT_URL>
+---
 
-# Step 2: Navigate to the project directory.
-cd <YOUR_PROJECT_NAME>
+## ðŸƒ Local Development
 
-# Step 3: Install the necessary dependencies.
-npm i
+Clone the repository and install dependencies:
 
-# Step 4: Start the development server with auto-reloading and an instant preview.
+```bash
+git clone https://github.com/lokeshsoni1/soni-digital-canvas.git
+cd soni-digital-canvas
+npm ci
 npm run dev
 ```
 
-**Edit a file directly in GitHub**
+To build for production:
 
-- Navigate to the desired file(s).
-- Click the "Edit" button (pencil icon) at the top right of the file view.
-- Make your changes and commit the changes.
+```bash
+npm run build
+```
 
-**Use GitHub Codespaces**
+---
 
-- Navigate to the main page of your repository.
-- Click on the "Code" button (green button) near the top right.
-- Select the "Codespaces" tab.
-- Click on "New codespace" to launch a new Codespace environment.
-- Edit files directly within the Codespace and commit and push your changes once you're done.
+## ðŸ“¬ Contact & Socials
 
-## What technologies are used for this project?
-
-This project is built with:
-
-- Vite
-- TypeScript
-- React
-- shadcn-ui
-- Tailwind CSS
-
-## How can I deploy this project?
-
-Simply open [Lovable](https://lovable.dev/projects/51628685-0838-453c-8a75-9b7123bc6034) and click on Share -> Publish.
-
-## Can I connect a custom domain to my Lovable project?
-
-Yes, you can!
-
-To connect a domain, navigate to Project > Settings > Domains and click Connect Domain.
-
-Read more here: [Setting up a custom domain](https://docs.lovable.dev/tips-tricks/custom-domain#step-by-step-guide)
+- **Email:** [mrlokeshsoni001@gmail.com](mailto:mrlokeshsoni001@gmail.com)
+- **Phone:** +91 8595598458
+- **LinkedIn:** [https://www.linkedin.com/in/lokeshsoni001/](https://www.linkedin.com/in/lokeshsoni001/)
+- **GitHub:** [https://github.com/lokeshson1](https://github.com/lokeshson1)

@@ -1,189 +1,178 @@
-
-import { useState, useCallback, useEffect, useRef } from "react";
+import { useState, useRef } from "react";
 import { Button } from "@/components/ui/button";
-import { ExternalLink, ArrowRight, Github } from "lucide-react";
+import { Badge } from "@/components/ui/badge";
+import { ExternalLink, Github, Server, Globe, CheckCircle2, ArrowRight } from "lucide-react";
 
 interface Project {
   id: number;
   title: string;
-  description: string;
-  image: string;
+  subtitle: string;
+  problem: string;
+  solution: string;
+  features: string[];
   tags: string[];
-  demo?: string;
+  demo: string;
   github?: string;
+  badge: string;
 }
 
 export default function Projects() {
-  const [visibleProjects, setVisibleProjects] = useState(4);
-  const projectRefs = useRef<Array<HTMLDivElement | null>>([]);
-  
+  const sectionRef = useRef<HTMLElement>(null);
+
   const projects: Project[] = [
     {
       id: 1,
-      title: "Calculator using Python",
-      description: "A basic calculator with GUI built using Python's Tkinter library that performs arithmetic operations with a clean interface.",
-      image: "https://images.unsplash.com/photo-1587145820266-a5951ee6f620?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&h=300&q=80",
-      tags: ["Python", "Tkinter", "GUI"],
-      demo: "https://lokeshhsoni.github.io/calculator/",
-      github: "https://github.com/lokeshhsoni/python_calculator"
+      title: "Lynkr",
+      subtitle: "URL Shortening & Link Analytics Platform",
+      badge: "Full-Stack â€¢ Spring Boot",
+      problem: "Traditional long URLs clutter communications and lack granular, real-time engagement insights.",
+      solution: "Engineered an enterprise URL management system delivering custom aliases, instant redirects, and visitor analytics backed by secure REST APIs.",
+      features: [
+        "Spring Boot RESTful APIs with Spring Data JPA & H2 persistence",
+        "JWT token authentication and BCrypt password encryption",
+        "Custom slug aliases, URL expiration management & redirect engines",
+        "Click analytics tracking with interactive React & TypeScript interface"
+      ],
+      tags: ["Java", "Spring Boot", "REST APIs", "React", "TypeScript", "Spring Data JPA", "JWT", "H2 Database"],
+      demo: "https://lynkr-a.vercel.app/",
+      github: "https://github.com/lokeshson1"
     },
     {
       id: 2,
-      title: "Portfolio Website",
-      description: "A fully responsive personal portfolio website built with modern web technologies showcasing projects and skills.",
-      image: "https://images.unsplash.com/photo-1507238691740-187a5b1d37b8?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&h=300&q=80",
-      tags: ["React", "TypeScript", "Tailwind CSS", "Responsive"],
-      demo: "/",
-      github: "https://github.com/lokeshhsoni"
+      title: "Sudoku Solver",
+      subtitle: "Interactive Algorithmic Puzzle Solver Web Application",
+      badge: "Algorithmic Backend â€¢ Full-Stack",
+      problem: "Complex Sudoku puzzles require non-deterministic exploration and immediate algorithmic validation without UI freezing.",
+      solution: "Developed an interactive web app connected to a Spring Boot backend computing optimal solutions via recursive Backtracking with constraint propagation.",
+      features: [
+        "Recursive Backtracking Algorithm implemented for efficient constraint resolution",
+        "Spring Boot backend exposing RESTful JSON calculation endpoints",
+        "Real-time grid validation, conflict detection, and reset/solve controls",
+        "Dual deployment architecture: Spring Boot API on Railway & Frontend on Vercel"
+      ],
+      tags: ["Java", "Spring Boot", "Backtracking", "REST APIs", "JavaScript", "HTML5", "CSS3", "Railway", "Vercel"],
+      demo: "https://sudoku-frontend-sigma.vercel.app/",
+      github: "https://github.com/lokeshson1"
     },
     {
       id: 3,
-      title: "Milk Planner",
-      description: "A smart dairy tracking application that helps users manage milk deliveries and consumption patterns.",
-      image: "https://images.unsplash.com/photo-1550583724-b2692b85b150?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&h=300&q=80",
-      tags: ["HTML", "CSS", "JavaScript", "Local Storage"],
-      demo: "https://lokeshhsoni.github.io/milk_planner/",
-      github: "https://github.com/lokeshhsoni/milk_planner"
-    },
-    {
-      id: 4,
       title: "Lokesh Yantram",
-      description: "An interactive hand tracking application that scans users' hands using MediaPipe and TensorFlow.js. It detects finger movements to control a digital bulb, lighting it accordingly.",
-      image: "https://images.unsplash.com/photo-1526378722484-bd91ca387e72?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&h=300&q=80",
-      tags: ["TensorFlow.js", "MediaPipe", "Hand Tracking", "AI"],
-      demo: "https://lokesh-hand-tracker.vercel.app/"
+      subtitle: "AI Computer Vision & Hand Gesture Recognition",
+      badge: "Computer Vision â€¢ Machine Learning",
+      problem: "Exploring touchless human-computer interaction using modern in-browser neural networks without specialized hardware.",
+      solution: "An interactive application utilizing MediaPipe and TensorFlow.js that tracks user hand landmarks in real-time to control dynamic virtual devices.",
+      features: [
+        "Real-time skeletal landmark detection and finger movement gesture tracking",
+        "Client-side TensorFlow.js and MediaPipe pipeline for low latency",
+        "Interactive virtual bulb actuation responding to finger state triggers"
+      ],
+      tags: ["TensorFlow.js", "MediaPipe", "JavaScript", "Computer Vision", "AI"],
+      demo: "https://lokesh-hand-tracker.vercel.app/",
+      github: "https://github.com/lokeshson1"
     }
   ];
 
-  const loadMore = useCallback(() => {
-    setVisibleProjects((prev) => prev + 3);
-  }, []);
-  
-  useEffect(() => {
-    const observerOptions = {
-      root: null,
-      rootMargin: "0px",
-      threshold: 0.1
-    };
-
-    const observer = new IntersectionObserver((entries) => {
-      entries.forEach((entry) => {
-        if (entry.isIntersecting) {
-          entry.target.classList.add('opacity-100', 'translate-y-0');
-          entry.target.classList.remove('opacity-0', 'translate-y-16');
-          observer.unobserve(entry.target);
-        }
-      });
-    }, observerOptions);
-
-    // Observe project cards
-    projectRefs.current.forEach((ref) => {
-      if (ref) observer.observe(ref);
-    });
-
-    return () => {
-      projectRefs.current.forEach((ref) => {
-        if (ref) observer.unobserve(ref);
-      });
-    };
-  }, [visibleProjects]);
-  
   return (
-    <section id="projects" className="py-20 relative overflow-hidden">
-      {/* Background animations */}
-      <div className="absolute inset-0 z-0">
-        <div className="absolute top-20 left-20 w-60 h-60 bg-primary/5 rounded-full blur-3xl animate-float"></div>
-        <div className="absolute bottom-40 right-20 w-40 h-40 bg-accent/5 rounded-full blur-2xl animate-pulse-slow"></div>
+    <section ref={sectionRef} id="projects" className="py-24 relative overflow-hidden bg-secondary/5">
+      {/* Background ambient lighting */}
+      <div className="absolute inset-0 z-0 pointer-events-none">
+        <div className="absolute top-20 left-20 w-80 h-80 bg-primary/5 rounded-full blur-3xl"></div>
+        <div className="absolute bottom-20 right-20 w-80 h-80 bg-accent/5 rounded-full blur-3xl"></div>
       </div>
-      
+
       <div className="container-custom relative z-10">
-        <h2 className="section-title">My Projects</h2>
-        
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-          {projects.slice(0, visibleProjects).map((project, index) => (
-            <div 
-              key={project.id} 
-              ref={(el) => (projectRefs.current[index] = el)}
-              className="group bg-card border border-border rounded-xl overflow-hidden shadow-sm hover:shadow-xl transition-all duration-500 opacity-0 translate-y-16"
-              style={{
-                transitionDelay: `${index * 150}ms`
-              }}
+        <div className="text-center max-w-2xl mx-auto mb-16">
+          <p className="text-xs uppercase tracking-widest text-primary font-semibold mb-2">Featured Work</p>
+          <h2 className="text-3xl md:text-4xl font-bold tracking-tight">
+            Projects & Case Studies
+          </h2>
+          <p className="text-muted-foreground text-sm mt-3">
+            Real, functional applications built with modern backend architectures, algorithms, and frontend engineering.
+          </p>
+        </div>
+
+        <div className="grid lg:grid-cols-2 gap-8 max-w-6xl mx-auto">
+          {projects.map((project) => (
+            <div
+              key={project.id}
+              className="bg-card border border-border rounded-2xl p-6 sm:p-8 flex flex-col justify-between shadow-sm hover:shadow-md hover:border-primary/40 transition-all duration-300"
             >
-              <div className="h-48 overflow-hidden relative">
-                <div className="absolute inset-0 bg-gradient-to-b from-transparent to-background/80 z-10"></div>
-                <img 
-                  src={project.image} 
-                  alt={project.title} 
-                  className="w-full h-full object-cover transform group-hover:scale-110 transition-transform duration-700"
-                />
-                
-                <div className="absolute inset-0 bg-gradient-to-t from-primary/90 via-primary/40 to-transparent opacity-0 group-hover:opacity-70 transition-opacity duration-300 z-10"></div>
-                
-                <div className="absolute top-4 right-4 flex gap-2 opacity-0 group-hover:opacity-100 transition-all duration-300 z-20 translate-y-4 group-hover:translate-y-0">
-                  {project.demo && (
-                    <Button size="icon" variant="default" asChild className="rounded-full shadow-lg hover:scale-110 transition-transform">
-                      <a href={project.demo} target="_blank" rel="noopener noreferrer" aria-label="Live Demo">
-                        <ExternalLink className="h-4 w-4" />
-                      </a>
-                    </Button>
-                  )}
-                  {project.github && (
-                    <Button size="icon" variant="secondary" asChild className="rounded-full shadow-lg hover:scale-110 transition-transform">
-                      <a href={project.github} target="_blank" rel="noopener noreferrer" aria-label="View Code">
-                        <Github className="h-4 w-4" />
-                      </a>
-                    </Button>
-                  )}
+              <div>
+                <div className="flex items-center justify-between gap-2 mb-3">
+                  <Badge variant="secondary" className="font-medium text-xs bg-primary/10 text-primary border-none">
+                    {project.badge}
+                  </Badge>
+                  <span className="text-xs text-muted-foreground font-mono">0{project.id}</span>
                 </div>
-              </div>
-              
-              <div className="p-6">
-                <h3 className="text-xl font-bold mb-2 group-hover:text-primary transition-colors">{project.title}</h3>
-                <p className="text-muted-foreground mb-4">{project.description}</p>
-                <div className="flex flex-wrap gap-2 mb-4">
-                  {project.tags.map((tag) => (
+
+                <h3 className="text-2xl font-bold tracking-tight text-foreground mb-1">
+                  {project.title}
+                </h3>
+                <p className="text-sm font-medium text-primary mb-4">
+                  {project.subtitle}
+                </p>
+
+                <p className="text-sm text-muted-foreground mb-4 leading-relaxed">
+                  {project.solution}
+                </p>
+
+                {/* Key Features */}
+                <div className="space-y-2 mb-6 bg-secondary/20 p-4 rounded-xl border border-border/50">
+                  <p className="text-xs font-semibold text-foreground uppercase tracking-wider">Key Highlights:</p>
+                  <ul className="space-y-1.5 text-xs text-muted-foreground">
+                    {project.features.map((feat, fIdx) => (
+                      <li key={fIdx} className="flex items-start gap-2">
+                        <CheckCircle2 className="h-3.5 w-3.5 text-primary shrink-0 mt-0.5" />
+                        <span>{feat}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+
+                {/* Technology Tags */}
+                <div className="flex flex-wrap gap-1.5 mb-6">
+                  {project.tags.map((tag, tIdx) => (
                     <span
-                      key={tag}
-                      className="bg-primary/10 text-primary text-xs px-2 py-1 rounded-full transition-all duration-300 hover:bg-primary hover:text-primary-foreground"
+                      key={tIdx}
+                      className="px-2.5 py-1 text-[11px] rounded-md bg-secondary/50 text-foreground/80 border border-border/60"
                     >
                       {tag}
                     </span>
                   ))}
                 </div>
-                
-                <div className="flex justify-between gap-4 mt-6">
-                  {project.demo && (
-                    <Button size="sm" asChild className="flex-1 group">
-                      <a href={project.demo} target="_blank" rel="noopener noreferrer">
-                        Live Demo <ArrowRight className="ml-2 h-4 w-4 group-hover:translate-x-1 transition-transform" />
-                      </a>
+              </div>
+
+              {/* Action Buttons */}
+              <div className="flex items-center gap-3 pt-4 border-t border-border">
+                <a
+                  href={project.demo}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="flex-1"
+                >
+                  <Button size="sm" className="w-full gap-2 shadow-sm font-medium">
+                    <Globe className="h-4 w-4" />
+                    Live Demo
+                  </Button>
+                </a>
+
+                {project.github && (
+                  <a
+                    href={project.github}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="flex-1"
+                  >
+                    <Button size="sm" variant="outline" className="w-full gap-2 font-medium">
+                      <Github className="h-4 w-4" />
+                      Source Code
                     </Button>
-                  )}
-                  {project.github && (
-                    <Button size="sm" variant="outline" asChild className="flex-1 group">
-                      <a href={project.github} target="_blank" rel="noopener noreferrer">
-                        View Code <Github className="ml-2 h-4 w-4 group-hover:scale-110 transition-transform" />
-                      </a>
-                    </Button>
-                  )}
-                </div>
+                  </a>
+                )}
               </div>
             </div>
           ))}
         </div>
-        
-        {visibleProjects < projects.length && (
-          <div className="flex justify-center mt-10">
-            <Button 
-              onClick={loadMore} 
-              variant="outline" 
-              className="group hover:bg-primary hover:text-primary-foreground transition-colors"
-            >
-              Load More Projects
-              <ArrowRight className="ml-2 h-4 w-4 group-hover:translate-x-1 transition-transform" />
-            </Button>
-          </div>
-        )}
       </div>
     </section>
   );

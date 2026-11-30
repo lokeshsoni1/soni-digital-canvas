@@ -1,185 +1,155 @@
-
-import { useState, useEffect, useRef } from "react";
-import { 
-  Code2, Figma, FileCode, GitBranch, Database, 
-  Github, Palette, Film, PenTool, Coffee, Zap 
+import { useState, useRef } from "react";
+import {
+  Code2, Database, GitBranch, Layers,
+  Terminal, ShieldCheck, Cpu, Layout, Server, Boxes
 } from "lucide-react";
+import { Badge } from "@/components/ui/badge";
 
-interface Skill {
-  name: string;
-  icon: React.ReactNode;
-  level: number;
-  color: string;
+interface SkillCategory {
+  title: string;
   description: string;
+  icon: React.ReactNode;
+  skills: {
+    name: string;
+    description: string;
+  }[];
 }
 
 export default function Skills() {
-  const [isVisible, setIsVisible] = useState(false);
-  const [hoveredSkill, setHoveredSkill] = useState<string | null>(null);
+  const [activeCategory, setActiveCategory] = useState<number>(0);
   const sectionRef = useRef<HTMLElement>(null);
-  
-  const skills: Skill[] = [
-    { 
-      name: "HTML", 
-      icon: <FileCode className="h-5 w-5" />, 
-      level: 80, 
-      color: "from-orange-400 to-red-500",
-      description: "Strong foundation in HTML5 and semantic markup."
+
+  const categories: SkillCategory[] = [
+    {
+      title: "Backend Development",
+      description: "Enterprise backend engineering, microservices, and secure RESTful APIs",
+      icon: <Server className="h-5 w-5 text-primary" />,
+      skills: [
+        { name: "Java", description: "Core Java, OOP, Collections Framework, Multithreading" },
+        { name: "Spring Boot", description: "Enterprise REST APIs, Spring MVC, Component Lifecycle" },
+        { name: "REST APIs", description: "RESTful JSON endpoints, API design, validation, error handling" },
+        { name: "Spring Data JPA", description: "ORM, entity relationships, custom JPQL queries, Hibernate" },
+        { name: "H2 Database", description: "In-memory relational storage for testing & rapid development" },
+        { name: "MySQL", description: "Relational schema design, normalization, indexing, SQL queries" }
+      ]
     },
-    { 
-      name: "CSS", 
-      icon: <Palette className="h-5 w-5" />, 
-      level: 50, 
-      color: "from-blue-400 to-indigo-500",
-      description: "Basic styling with CSS3 and responsive design."
+    {
+      title: "Programming Languages",
+      description: "Strong algorithmic problem-solving and structured programming",
+      icon: <Code2 className="h-5 w-5 text-primary" />,
+      skills: [
+        { name: "Java", description: "Primary language for backend architectures and systems" },
+        { name: "C++", description: "Data structures, algorithms, STL, memory concepts" },
+        { name: "Python", description: "Scripting, rapid prototyping, problem solving" },
+        { name: "JavaScript", description: "ES6+, asynchronous programming, event handling" },
+        { name: "TypeScript", description: "Static typing, interfaces, enterprise React development" },
+        { name: "SQL", description: "Structured querying, aggregations, joins, subqueries" }
+      ]
     },
-    { 
-      name: "JavaScript", 
-      icon: <Code2 className="h-5 w-5" />, 
-      level: 45, 
-      color: "from-yellow-400 to-yellow-600",
-      description: "Learning JavaScript fundamentals and ES6+ features."
+    {
+      title: "Frontend & Web",
+      description: "Interactive and responsive user interfaces",
+      icon: <Layout className="h-5 w-5 text-primary" />,
+      skills: [
+        { name: "React", description: "Component state, hooks, lifecycle, component composition" },
+        { name: "TypeScript", description: "Typed frontend architectures with clean contracts" },
+        { name: "HTML5", description: "Semantic markup, accessibility, modern HTML standards" },
+        { name: "CSS3", description: "Flexbox, CSS Grid, animations, responsive design" },
+        { name: "Tailwind CSS", description: "Utility-first styling, design systems, dark/light themes" }
+      ]
     },
-    { 
-      name: "GitHub", 
-      icon: <Github className="h-5 w-5" />, 
-      level: 55, 
-      color: "from-gray-700 to-gray-900",
-      description: "Basic version control and repository management."
+    {
+      title: "Tools, Security & Deployment",
+      description: "Cloud platforms, security implementations, and version control",
+      icon: <Boxes className="h-5 w-5 text-primary" />,
+      skills: [
+        { name: "Git & GitHub", description: "Branching strategies, collaborative workflows, commit hygiene" },
+        { name: "Maven", description: "Build automation, dependency resolution, lifecycle plugins" },
+        { name: "Postman", description: "API testing, automated request collections, environment variables" },
+        { name: "JWT & BCrypt", description: "Token-based authentication, salted password hashing" },
+        { name: "Vercel & Render", description: "Frontend and full-stack cloud application hosting" },
+        { name: "Railway", description: "Backend container & database cloud deployment" }
+      ]
     },
-    { 
-      name: "Java", 
-      icon: <Coffee className="h-5 w-5" />, 
-      level: 75, 
-      color: "from-orange-600 to-red-600",
-      description: "Learning Java basics and object-oriented programming."
-    },
-    { 
-      name: "Swift", 
-      icon: <Zap className="h-5 w-5" />, 
-      level: 40, 
-      color: "from-orange-500 to-red-500",
-      description: "Beginning iOS development with Swift."
-    },
-    { 
-      name: "SQL", 
-      icon: <Database className="h-5 w-5" />, 
-      level: 45, 
-      color: "from-blue-500 to-purple-500",
-      description: "Basic database queries and design."
-    },
-    { 
-      name: "Git", 
-      icon: <GitBranch className="h-5 w-5" />, 
-      level: 50, 
-      color: "from-orange-600 to-red-600",
-      description: "Learning version control basics."
-    },
-    { 
-      name: "Python", 
-      icon: <Code2 className="h-5 w-5" />, 
-      level: 80, 
-      color: "from-blue-500 to-green-500",
-      description: "Strong foundation in Python programming and scripting."
-    },
-    { 
-      name: "UI/UX Design", 
-      icon: <PenTool className="h-5 w-5" />, 
-      level: 50, 
-      color: "from-pink-500 to-rose-500",
-      description: "Learning design principles and user experience."
-    },
+    {
+      title: "Core CS Principles",
+      description: "Foundational software engineering concepts",
+      icon: <Cpu className="h-5 w-5 text-primary" />,
+      skills: [
+        { name: "Data Structures & Algorithms", description: "Arrays, Linked Lists, Trees, Graphs, Sorting, Searching, Backtracking" },
+        { name: "Object-Oriented Programming (OOP)", description: "Encapsulation, Inheritance, Polymorphism, Abstraction, SOLID" },
+        { name: "Software Engineering", description: "Clean code practices, layered architecture, modularity, maintainability" }
+      ]
+    }
   ];
 
-  useEffect(() => {
-    const observer = new IntersectionObserver(
-      ([entry]) => {
-        if (entry.isIntersecting) {
-          setIsVisible(true);
-          observer.disconnect();
-        }
-      },
-      {
-        threshold: 0.1,
-      }
-    );
-
-    if (sectionRef.current) {
-      observer.observe(sectionRef.current);
-    }
-
-    return () => {
-      observer.disconnect();
-    };
-  }, []);
-
   return (
-    <section ref={sectionRef} id="skills" className="py-20 bg-secondary/20 relative overflow-hidden">
-      {/* Background animations */}
-      <div className="absolute inset-0 z-0">
-        <div className="absolute top-10 left-10 w-40 h-40 bg-primary/5 rounded-full blur-3xl animate-pulse-slow"></div>
-        <div className="absolute bottom-10 right-10 w-60 h-60 bg-accent/5 rounded-full blur-3xl animate-float"></div>
+    <section ref={sectionRef} id="skills" className="py-24 relative overflow-hidden bg-background">
+      {/* Background ambient lighting */}
+      <div className="absolute inset-0 z-0 pointer-events-none">
+        <div className="absolute top-1/3 left-1/4 w-80 h-80 bg-primary/5 rounded-full blur-3xl"></div>
+        <div className="absolute bottom-1/4 right-1/4 w-80 h-80 bg-accent/5 rounded-full blur-3xl"></div>
       </div>
-      
+
       <div className="container-custom relative z-10">
-        <h2 className="section-title">Skills</h2>
-        
-        <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-6">
-          {skills.map((skill, index) => (
-            <div 
-              key={skill.name} 
-              className="group relative overflow-hidden rounded-xl transition-all duration-300 cursor-pointer"
-              style={{ 
-                animationDelay: `${index * 0.1}s`,
-                opacity: isVisible ? 1 : 0,
-                transform: isVisible ? 'translateY(0)' : 'translateY(20px)',
-                transition: `opacity 0.5s ease-out ${index * 0.1}s, transform 0.5s ease-out ${index * 0.1}s`
-              }}
-              onMouseEnter={() => setHoveredSkill(skill.name)}
-              onMouseLeave={() => setHoveredSkill(null)}
+        <div className="text-center max-w-2xl mx-auto mb-16">
+          <p className="text-xs uppercase tracking-widest text-primary font-semibold mb-2">Technical Competencies</p>
+          <h2 className="text-3xl md:text-4xl font-bold tracking-tight">
+            Skills & Technologies
+          </h2>
+          <p className="text-muted-foreground text-sm mt-3">
+            Verified expertise from coursework, real-world internships, and software development projects.
+          </p>
+        </div>
+
+        {/* Category Navigation Tabs */}
+        <div className="flex flex-wrap items-center justify-center gap-2 mb-12">
+          {categories.map((cat, idx) => (
+            <button
+              key={idx}
+              onClick={() => setActiveCategory(idx)}
+              className={`flex items-center gap-2 px-4 py-2 rounded-xl text-sm font-medium transition-all duration-200 border ${
+                activeCategory === idx
+                  ? "bg-primary text-primary-foreground border-primary shadow-md"
+                  : "bg-card text-muted-foreground border-border hover:border-primary/40 hover:text-foreground"
+              }`}
             >
-              <div className={`h-full flex flex-col items-center p-6 bg-background border border-secondary shadow-sm hover:shadow-xl transition-all duration-300 rounded-xl ${
-                hoveredSkill === skill.name ? 'translate-y-[-100%]' : 'translate-y-0'
-              }`}>
-                <div className={`skill-icon-wrapper bg-gradient-to-br ${skill.color} text-white`}>
-                  {skill.icon}
-                </div>
-                <h3 className="text-lg font-semibold mt-4 mb-2">{skill.name}</h3>
-                
-                <div className="relative w-full h-2 bg-secondary/50 rounded-full overflow-hidden mt-2">
-                  <div 
-                    className={`absolute top-0 left-0 h-full bg-gradient-to-r ${skill.color} transition-all duration-1000 ease-out`}
-                    style={{ width: isVisible ? `${skill.level}%` : '0%' }}
-                  ></div>
-                </div>
-                <span className="text-sm font-medium mt-1">{skill.level}%</span>
+              {cat.icon}
+              <span>{cat.title}</span>
+            </button>
+          ))}
+        </div>
+
+        {/* Active Category Skills Display */}
+        <div className="max-w-4xl mx-auto">
+          <div className="bg-card border border-border rounded-2xl p-6 sm:p-8 shadow-sm">
+            <div className="flex items-center gap-3 pb-6 mb-6 border-b border-border">
+              <div className="p-2.5 rounded-xl bg-primary/10">
+                {categories[activeCategory].icon}
               </div>
-              
-              {/* Hover state content */}
-              <div 
-                className={`absolute inset-0 bg-gradient-to-br ${skill.color} text-white p-6 flex flex-col justify-center items-center rounded-xl transition-all duration-300 ${
-                  hoveredSkill === skill.name ? 'translate-y-0' : 'translate-y-full'
-                }`}
-              >
-                <h3 className="text-xl font-bold mb-2">{skill.name}</h3>
-                <div className="w-12 h-1 bg-white rounded-full mb-3"></div>
-                <p className="text-center text-sm">{skill.description}</p>
-                <div className="mt-3 font-bold text-xl">{skill.level}%</div>
-                <div className="relative w-3/4 h-2 bg-white/30 rounded-full overflow-hidden mt-2">
-                  <div 
-                    className="absolute top-0 left-0 h-full bg-white transition-all duration-500 ease-out"
-                    style={{ width: `${skill.level}%` }}
-                  ></div>
-                </div>
-                <span className="mt-2 text-xs">
-                  {skill.level >= 90 ? 'Expert Level' : 
-                   skill.level >= 80 ? 'Advanced Level' : 
-                   skill.level >= 70 ? 'Intermediate Level' : 
-                   'Basic Understanding'}
-                </span>
+              <div>
+                <h3 className="text-xl font-bold text-foreground">{categories[activeCategory].title}</h3>
+                <p className="text-sm text-muted-foreground">{categories[activeCategory].description}</p>
               </div>
             </div>
-          ))}
+
+            <div className="grid sm:grid-cols-2 gap-4">
+              {categories[activeCategory].skills.map((skill, sIdx) => (
+                <div
+                  key={sIdx}
+                  className="p-4 rounded-xl border border-border/70 bg-background/50 hover:bg-secondary/40 hover:border-primary/30 transition-all"
+                >
+                  <div className="flex items-center justify-between mb-1.5">
+                    <span className="font-semibold text-sm text-foreground">{skill.name}</span>
+                    <Badge variant="outline" className="text-[10px] font-normal border-primary/20 text-primary">
+                      Verified
+                    </Badge>
+                  </div>
+                  <p className="text-xs text-muted-foreground leading-relaxed">{skill.description}</p>
+                </div>
+              ))}
+            </div>
+          </div>
         </div>
       </div>
     </section>

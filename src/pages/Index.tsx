@@ -1,4 +1,3 @@
-
 import { useState, useEffect } from 'react';
 import { ArrowUp } from 'lucide-react';
 import { Button } from "@/components/ui/button";
@@ -7,15 +6,16 @@ import Hero from '../components/Hero';
 import About from '../components/About';
 import Skills from '../components/Skills';
 import Projects from '../components/Projects';
-import Freelance from '../components/Freelance';
-import Testimonials from '../components/Testimonials';
+import Experience from '../components/Experience';
+import Leadership from '../components/Leadership';
+import Certifications from '../components/Certifications';
 import Resume from '../components/Resume';
 import Contact from '../components/Contact';
 import Footer from '../components/Footer';
 
 const Index = () => {
   const [showScrollButton, setShowScrollButton] = useState(false);
-  
+
   // Show scroll button when user scrolls down
   useEffect(() => {
     const handleScroll = () => {
@@ -25,11 +25,11 @@ const Index = () => {
         setShowScrollButton(false);
       }
     };
-    
+
     window.addEventListener("scroll", handleScroll);
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
-  
+
   // Scroll to top function
   const scrollToTop = () => {
     window.scrollTo({
@@ -37,24 +37,25 @@ const Index = () => {
       behavior: "smooth",
     });
   };
-  
+
   return (
     <div className="flex flex-col min-h-screen">
       <Navbar />
-      
+
       <main className="flex-grow">
         <Hero />
         <About />
         <Skills />
         <Projects />
-        <Freelance />
-        <Testimonials />
+        <Experience />
+        <Leadership />
+        <Certifications />
         <Resume />
         <Contact />
       </main>
-      
+
       <Footer />
-      
+
       {/* Scroll to top button */}
       <Button
         variant="secondary"
@@ -63,6 +64,7 @@ const Index = () => {
           showScrollButton ? "opacity-100 translate-y-0" : "opacity-0 translate-y-10 pointer-events-none"
         }`}
         onClick={scrollToTop}
+        aria-label="Scroll to top"
       >
         <ArrowUp className="h-5 w-5" />
       </Button>
